@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V-TRIP · 6-Day Vietnam Anniversary Itinerary (Feb 2027)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b5e5a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c25e2a'/%3E%3C/svg%3E">
+  <meta name="description" content="Interactive 6-day Vietnam Anniversary trip planner for 2 from Bengaluru covering Hanoi, Lan Ha Bay overnight cruise, Hoi An lantern dinner on Feb 26, 2027, Ba Na Hills Golden Bridge, and Da Nang Dragon Bridge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        V-TRIP <span class="brand-sub">Vietnam · Feb 2027</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#itinerary">Itinerary</a>
+        <a href="#flights-stays">Flights &amp; Stays</a>
+        <a href="#budget">Budget</a>
+        <a href="#dining">Food Guide</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+      <button type="button" id="print-btn" class="nav-print">Print / PDF</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <img src="assets/hero_hoi_an.jpg" alt="Glowing lantern-lit shophouses along Thu Bon River in Hoi An at twilight" class="hero-media">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div>
+          <p class="hero-eyebrow">Anniversary Escape · 2 Travelers · Bengaluru ↔ Vietnam</p>
+          <h1>Six Unhurried Days<br>Across Vietnam</h1>
+          <p class="hero-route" id="hero-route">Hanoi · Lan Ha Bay · Hoi An · Da Nang</p>
+          <p class="hero-meta" id="hero-meta">Mon Feb 22 night → Sun Feb 28 night, 2027 · Only 4 weekday leaves</p>
+          <div class="hero-actions">
+            <a href="#itinerary" class="btn btn-primary">Explore Day-by-Day Plan</a>
+            <a href="#budget" class="btn btn-ghost">Customize Budget</a>
+          </div>
+        </div>
+        <aside class="countdown-panel" aria-label="Trip countdown">
+          <div class="countdown-label">Departure Countdown</div>
+          <div class="countdown-grid">
+            <div>
+              <span class="cd-val" id="cd-days">--</span>
+              <span class="cd-unit">Days</span>
+            </div>
+            <div>
+              <span class="cd-val" id="cd-hours">--</span>
+              <span class="cd-unit">Hours</span>
+            </div>
+            <div>
+              <span class="cd-val" id="cd-mins">--</span>
+              <span class="cd-unit">Mins</span>
+            </div>
+          </div>
+          <p class="countdown-note">Direct BLR → HAN · Mon Feb 22, 23:40 IST<br>Vietnam is +1h 30m ahead of IST</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick Facts Strip -->
+    <section class="facts-strip" aria-label="Trip highlights">
+      <div class="container facts-grid" id="facts-grid"></div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Day by Day</p>
+            <h2>The Six-Day Anniversary Route</h2>
+            <p class="section-lead">Balanced around 2–3 key highlights daily, skipping Ninh Binh so nothing feels rushed — and anchoring Friday, February 26 in lantern-lit Hoi An.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter itinerary by region" id="region-filters">
+            <button type="button" class="pill-btn active" data-region="all">All Days</button>
+            <button type="button" class="pill-btn" data-region="hanoi">Hanoi</button>
+            <button type="button" class="pill-btn" data-region="lanha">Lan Ha Bay</button>
+            <button type="button" class="pill-btn" data-region="hoian">Hoi An</button>
+            <button type="button" class="pill-btn" data-region="danang">Da Nang</button>
+          </div>
+        </div>
+
+        <div class="alert-bar" role="note">
+          <div><strong>Calendar Smart-Check:</strong> Tết 2027 (Vietnamese Lunar New Year) falls on <strong>Saturday, Feb 6, 2027</strong> (public holiday Feb 4–10). Your Feb 23–28 trip lands comfortably <em>after</em> Tết — everything is open normally and peak holiday surcharges have eased. <strong>Apply for your E-Visa by Jan 15–28, 2027</strong> so immigration closes don't delay approval.</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-bottom:1rem;">
+          <button type="button" id="expand-all-btn" class="pill-btn">Expand All</button>
+          <button type="button" id="collapse-all-btn" class="pill-btn">Collapse All</button>
+        </div>
+
+        <div class="day-list" id="day-list"></div>
+      </div>
+    </section>
+
+    <!-- Flights & Stays -->
+    <section id="flights-stays" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Logistics &amp; Comfort</p>
+            <h2>Flights &amp; Where to Stay</h2>
+            <p class="section-lead">Daily non-stop flights connect Bengaluru directly to Hanoi. Pairing clean, central 3★ city hotels with one standout 4★–5★ balcony cruise keeps costs smart and memories high.</p>
+          </div>
+        </div>
+
+        <div class="split-grid" id="intl-flights-grid"></div>
+        <div class="domestic-strip" id="domestic-strip"></div>
+
+        <div class="stays-grid" id="stays-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Budget Calculator & Currency Converter -->
+    <section id="budget" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Live Calculator</p>
+            <h2>Trip Budget &amp; Currency Tool</h2>
+            <p class="section-lead">Target ground budget is ₹35,000–₹65,000 per person (excluding BLR ↔ HAN flights). Toggle tiers, add-ons, travelers, and currency below — saved automatically in your browser.</p>
+          </div>
+        </div>
+
+        <div class="budget-layout">
+          <div class="card">
+            <div class="controls-row">
+              <div class="seg-control" role="group" aria-label="Spending tier" id="tier-control">
+                <button type="button" class="seg-btn" data-tier="value">Value</button>
+                <button type="button" class="seg-btn active" data-tier="balanced">Balanced</button>
+                <button type="button" class="seg-btn" data-tier="splurge">Splurge</button>
+              </div>
+              <div class="seg-control" role="group" aria-label="Traveler count" id="pax-control">
+                <button type="button" class="seg-btn active" data-pax="1">Per Person</button>
+                <button type="button" class="seg-btn" data-pax="2">Couple (×2)</button>
+              </div>
+              <div class="seg-control" role="group" aria-label="Currency display" id="curr-control">
+                <button type="button" class="seg-btn active" data-curr="INR">INR</button>
+                <button type="button" class="seg-btn" data-curr="VND">VND</button>
+                <button type="button" class="seg-btn" data-curr="USD">USD</button>
+              </div>
+            </div>
+
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>Line Item</th>
+                  <th>Category</th>
+                  <th>Estimate</th>
+                </tr>
+              </thead>
+              <tbody id="budget-tbody"></tbody>
+            </table>
+          </div>
+
+          <aside class="card budget-summary-card">
+            <div class="total-display">
+              <span class="total-label" id="total-label">Estimated Ground Total · Per Person</span>
+              <div class="total-figure" id="total-figure">₹60,860</div>
+              <p class="total-sub" id="total-sub"></p>
+            </div>
+
+            <div class="stack-bar" id="stack-bar" aria-label="Budget breakdown bar"></div>
+            <div class="stack-legend" id="stack-legend"></div>
+
+            <div class="addon-group" style="margin-top:1.35rem;">
+              <h4>Optional Upgrades &amp; International Flights</h4>
+              <div id="addons-list"></div>
+            </div>
+
+            <div class="converter-box">
+              <h4>Quick INR ↔ VND ↔ USD Converter</h4>
+              <div class="conv-grid">
+                <input type="number" id="conv-amount" class="conv-input" value="100000" min="0" step="any" aria-label="Amount to convert">
+                <select id="conv-from" class="conv-select" aria-label="Source currency">
+                  <option value="VND" selected>VND</option>
+                  <option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+              <div class="conv-outputs">
+                <div class="conv-pill">INR <strong id="conv-inr">₹361</strong></div>
+                <div class="conv-pill">VND <strong id="conv-vnd">100,000₫</strong></div>
+                <div class="conv-pill">USD <strong id="conv-usd">$3.80</strong></div>
+              </div>
+              <p class="conv-rule">Mental math trick: drop the last 3 zeros from VND and multiply by <strong>3.6</strong> ≈ INR (ref rates Dec 29, 2026: ₹1 ≈ 277₫ · $1 ≈ ₹92.43).</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food & Dining Guide -->
+    <section id="dining" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Eat Well</p>
+            <h2>Street Food, Romance &amp; Indian Backups</h2>
+            <p class="section-lead">No dietary restrictions means diving straight into phở, bún chả, bánh mì, and coastal seafood — plus reliable Indian &amp; vegetarian spots saved just in case.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter dining spots" id="dining-filters">
+            <button type="button" class="pill-btn active" data-cat="all">All Spots</button>
+            <button type="button" class="pill-btn" data-cat="street">Street &amp; Seafood</button>
+            <button type="button" class="pill-btn" data-cat="romantic">Romantic Dining</button>
+            <button type="button" class="pill-btn" data-cat="cafe">Cafés &amp; Views</button>
+            <button type="button" class="pill-btn" data-cat="indian">Indian &amp; Veg Backup</button>
+          </div>
+        </div>
+        <div class="dining-grid" id="dining-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pre-Trip Checklist & Visa -->
+    <section id="checklist" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Get Trip-Ready</p>
+            <h2>Indian Passport E-Visa &amp; Packing Checklist</h2>
+            <p class="section-lead">Your ticks are saved locally in this browser — share the repo or print a PDF copy before leaving Bengaluru.</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Checklist Progress</span>
+              <span id="progress-label">0 / 0 done</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="checklist-grid"></div>
+
+        <div class="visa-callout">
+          <div>
+            <strong>Official Vietnam E-Visa Portal:</strong> Always apply directly at <a href="https://evisa.gov.vn/" target="_blank" rel="noopener noreferrer">evisa.gov.vn</a> (USD $25 single-entry, valid up to 90 days, ~3 working days official). Avoid third-party sites charging inflated fees. Apply between <strong>Jan 15–28, 2027</strong> ahead of Tết week!
+          </div>
+          <button type="button" id="reset-checks-btn" class="pill-btn">Reset Checklist</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>V-TRIP</strong> · Crafted for your 6-Day Vietnam Anniversary Escape (Feb 23–28, 2027). Reference fares &amp; exchange rates checked Dec 29, 2026 — confirm live booking prices before paying.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
