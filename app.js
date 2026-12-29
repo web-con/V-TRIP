@@ -246,12 +246,12 @@
 
     const dom = DATA.flights.domestic;
     document.getElementById("domestic-strip").innerHTML = `
-      <div>
+      <div style="min-width:0; flex:1 1 220px;">
         <p class="card-kicker" style="margin-bottom:0.2rem;">Domestic Hop · ${escapeHtml(dom.duration)}</p>
         <strong style="font-size:0.96rem;">${escapeHtml(dom.route)}</strong>
         <p style="margin:0.2rem 0 0; font-size:0.84rem; color:var(--ink-soft);">${escapeHtml(dom.tip)}</p>
       </div>
-      <div class="flight-fare" style="margin-top:0; white-space:nowrap;">${escapeHtml(dom.estInr)}</div>
+      <div class="flight-fare" style="margin-top:0;">${escapeHtml(dom.estInr)}</div>
     `;
 
     document.getElementById("stays-grid").innerHTML = DATA.stays.map((s) => `
